@@ -1,0 +1,126 @@
+{
+  "target": "HD 335406",
+  "mass_function": 0.7516,
+  "configurations": [
+    {
+      "label": "> 2.3 (TOV), M1=2.0\u00b10.5 (fiducial)",
+      "M1": 2.0,
+      "M1_sigma": 0.5,
+      "threshold": 2.3,
+      "P_above_threshold": 91.7,
+      "M2_median": 3.16,
+      "M2_68ci": [
+        2.45,
+        7.14
+      ]
+    },
+    {
+      "label": "> 3.0 (NS),  M1=2.0\u00b10.5 (fiducial)",
+      "M1": 2.0,
+      "M1_sigma": 0.5,
+      "threshold": 3.0,
+      "P_above_threshold": 55.5,
+      "M2_median": 3.16,
+      "M2_68ci": [
+        2.45,
+        7.14
+      ]
+    },
+    {
+      "label": "> 5.0 (BH),  M1=2.0\u00b10.5 (fiducial)",
+      "M1": 2.0,
+      "M1_sigma": 0.5,
+      "threshold": 5.0,
+      "P_above_threshold": 24.5,
+      "M2_median": 3.16,
+      "M2_68ci": [
+        2.45,
+        7.14
+      ]
+    },
+    {
+      "label": "> 2.3 (TOV), M1=1.5\u00b10.3 (lower)",
+      "M1": 1.5,
+      "M1_sigma": 0.3,
+      "threshold": 2.3,
+      "P_above_threshold": 75.0,
+      "M2_median": 2.77,
+      "M2_68ci": [
+        2.18,
+        6.57
+      ]
+    },
+    {
+      "label": "> 2.3 (TOV), M1=2.5\u00b10.5 (upper)",
+      "M1": 2.5,
+      "M1_sigma": 0.5,
+      "threshold": 2.3,
+      "P_above_threshold": 99.3,
+      "M2_median": 3.47,
+      "M2_68ci": [
+        2.76,
+        7.67
+      ]
+    },
+    {
+      "label": "> 2.3 (TOV), M1=3.0\u00b10.8 (generous)",
+      "M1": 3.0,
+      "M1_sigma": 0.8,
+      "threshold": 2.3,
+      "P_above_threshold": 99.5,
+      "M2_median": 3.81,
+      "M2_68ci": [
+        2.95,
+        8.16
+      ]
+    },
+    {
+      "label": "> 3.0 (NS),  M1=1.5\u00b10.3 (lower)",
+      "M1": 1.5,
+      "M1_sigma": 0.3,
+      "threshold": 3.0,
+      "P_above_threshold": 43.5,
+      "M2_median": 2.77,
+      "M2_68ci": [
+        2.18,
+        6.57
+      ]
+    },
+    {
+      "label": "> 3.0 (NS),  M1=2.5\u00b10.5 (upper)",
+      "M1": 2.5,
+      "M1_sigma": 0.5,
+      "threshold": 3.0,
+      "P_above_threshold": 69.6,
+      "M2_median": 3.47,
+      "M2_68ci": [
+        2.76,
+        7.67
+      ]
+    },
+    {
+      "label": "> 3.0 (NS),  M1=3.2\u00b10.8 (pipeline)",
+      "M1": 3.2,
+      "M1_sigma": 0.8,
+      "threshold": 3.0,
+      "P_above_threshold": 86.6,
+      "M2_median": 3.93,
+      "M2_68ci": [
+        3.06,
+        8.35
+      ]
+    },
+    {
+      "label": "> 2.3 (TOV), M1=2.0\u00b11.0 (wide)",
+      "M1": 2.0,
+      "M1_sigma": 1.0,
+      "threshold": 2.3,
+      "P_above_threshold": 81.6,
+      "M2_median": 3.21,
+      "M2_68ci": [
+        2.24,
+        7.19
+      ]
+    }
+  ]
+}

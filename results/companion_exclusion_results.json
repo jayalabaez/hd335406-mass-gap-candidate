@@ -1,0 +1,23 @@
+{
+  "target": "HD 335406",
+  "T1_K": 5100,
+  "L1_Lsun": 60.0,
+  "R1_Rsun": 9.9,
+  "M2_min_Msun": 2.5,
+  "T2_comp_K": 8930.0,
+  "L2_comp_Lsun": 34.6,
+  "L_ratio": 0.5765,
+  "companion_hotter_than_primary": true,
+  "flux_ratios": {
+    "G": 0.4592,
+    "BP": 0.6818,
+    "RP": 0.3243,
+    "J": 0.2014,
+    "H": 0.1672,
+    "Ks": 0.149
+  },
+  "all_bands_detectable": true,
+  "max_hidden_MS_Msun": 0.83,
+  "exclusion_factor": 3.0,
+  "detection_threshold": 0.01
+}

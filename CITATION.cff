@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite as below."
+title: "HD 335406: An SB1 Binary with a Possible Compact Companion at the Neutron-Star/Mass-Gap Boundary from Gaia DR3"
+authors:
+  - family-names: Ayala-Baez
+    given-names: Joel
+    email: jayalabaez@gmail.com
+type: software
+date-released: 2025-07-13
+repository-code: https://github.com/jayalabaez/hd335406-mass-gap-candidate
+keywords:
+  - spectroscopic binaries
+  - neutron stars
+  - black holes
+  - mass gap
+  - Gaia DR3
+license: MIT

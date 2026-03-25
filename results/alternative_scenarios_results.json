@@ -1,0 +1,44 @@
+{
+  "target": "HD 335406",
+  "scenarios": [
+    {
+      "scenario": "Main-sequence SB2 companion",
+      "verdict": "EXCLUDED",
+      "confidence": "strong",
+      "reasoning": "A 2.5 Msun MS companion would have Teff~9600K, L~35 Lsun. Against the G5 primary, this would produce detectable flux in all optical/NIR bands. Exclusion factor from photometric analysis is strong."
+    },
+    {
+      "scenario": "White dwarf companion",
+      "verdict": "EXCLUDED",
+      "confidence": "definitive",
+      "reasoning": "M2_min = 2.5 Msun exceeds the Chandrasekhar limit (1.44 Msun). A WD companion is excluded unless M1 < 1.0 Msun, which is inconsistent with the G5 III classification."
+    },
+    {
+      "scenario": "Neutron star companion",
+      "verdict": "VIABLE",
+      "confidence": "plausible",
+      "reasoning": "At fiducial M1=2.0, M2_min=2.5 exceeds TOV (2.3) but is BELOW the conservative NS ceiling (3.0). At lower M1 bound (1.5), M2_min~2.15, which is BELOW TOV \u2014 fully consistent with a NS. The NS scenario cannot be excluded without better M1 constraints."
+    },
+    {
+      "scenario": "Hierarchical triple",
+      "verdict": "UNLIKELY",
+      "confidence": "moderate",
+      "reasoning": "Mardling stability requires inner P < 289d. A triple with total mass ~2.5 Msun in the inner pair would need fine-tuned mass ratios to both remain stable and avoid photometric detection. No variability flags in v12 pipeline."
+    },
+    {
+      "scenario": "Stripped helium star",
+      "verdict": "DISFAVOURED",
+      "confidence": "low",
+      "reasoning": "A stripped He star at 2.5 Msun could be hot (>20000K) and emit primarily in UV. No GALEX coverage is available for HD 335406. UV observations would be required to exclude this scenario. However, stripped stars at this mass are rare in long-period (P=808d) binaries."
+    },
+    {
+      "scenario": "Astrometric artefact / spurious solution",
+      "verdict": "UNLIKELY but noted",
+      "confidence": "moderate",
+      "reasoning": "NSS significance=266.9 (53\u00d7 threshold) strongly supports a real orbital signal. However, RUWE=7.94 is unusually high (>5), which could indicate unmodelled astrometric effects or a problematic solution. The elevated RUWE warrants caution and independent RV confirmation is essential."
+    }
+  ],
+  "n_excluded": 2,
+  "ns_scenario": "VIABLE",
+  "key_concern": "Elevated RUWE (7.94)"
+}

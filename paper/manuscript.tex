@@ -1,0 +1,507 @@
+% ====================================================================
+%  HD 335406: An SB1 Binary with a Possible Compact Companion
+%  at the Neutron-Star/Mass-Gap Boundary from Gaia DR3
+%  MNRAS format
+% ====================================================================
+\documentclass[usenatbib,fleqn]{mnras}
+
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{lastpage}
+
+\newcommand{\Msun}{{\rm M}_\odot}
+\newcommand{\Lsun}{{\rm L}_\odot}
+\newcommand{\Rsun}{{\rm R}_\odot}
+\newcommand{\kms}{{\rm km\,s}^{-1}}
+\newcommand{\fmass}{f(M)}
+
+\title[HD~335406: A Compact Companion at the NS/Mass-Gap Boundary]
+{HD~335406: An SB1 Binary with a Possible Compact Companion
+at the Neutron-Star/Mass-Gap Boundary from Gaia~DR3}
+
+\author[J. Ayala-Baez]{
+  Joel Ayala-Baez$^{1}$\thanks{E-mail: jayalabaez@gmail.com}\\
+  $^{1}$Independent Researcher
+}
+
+\date{Accepted XXX. Received XXX; in original form XXX}
+
+\pubyear{2026}
+
+\begin{document}
+
+\label{firstpage}
+\pagerange{\pageref{firstpage}--\pageref{LastPage}}
+\maketitle
+
+% ====================================================================
+\begin{abstract}
+We present an archival analysis of HD~335406 (Gaia DR3
+1864614563575793920), a single-lined spectroscopic binary (SB1) in
+the Gaia Data Release~3 non-single-star catalogue whose orbital
+solution yields a companion at the boundary between the most massive
+neutron stars and the lower edge of the $2{-}5\,\Msun$ mass gap.
+
+The system has an orbital period $P = 808.0$\,d, eccentricity
+$e = 0.150$, radial-velocity semi-amplitude $K_1 = 21.0\,\kms$, and
+a spectroscopic mass function $\fmass = 0.75\,\Msun$.
+
+SIMBAD lists a spectral type of G5 (quality~E, no luminosity class).
+The absolute magnitude $M_V = 0.52$ at $d = 635$\,pc is consistent
+with a G5~III giant ($L \approx 66\,\Lsun$, $M_1 \approx
+2.0 \pm 0.5\,\Msun$), firmly excluding a dwarf classification.
+
+The minimum companion mass $M_{2,\min} = 2.5\,\Msun$ exceeds the
+Tolman--Oppenheimer--Volkoff limit but falls below the conventional
+neutron-star ceiling ($3\,\Msun$).  Monte~Carlo inclination
+debiasing yields a median $M_2 = 3.2\,\Msun$ with
+$P(M_2 > 2.3\,\Msun) = 92\%$ and $P(M_2 > 3\,\Msun) = 56\%$.  A
+main-sequence companion at $M_{2,\min}$ would contribute
+$45{-}70\%$ flux in optical bands and is excluded.
+
+However, the neutron-star scenario remains \emph{viable}: at the
+lower-$M_1$ boundary ($M_1 = 1.5$), $M_{2,\min} = 2.2$ falls
+comfortably within NS limits.  The elevated RUWE of 7.94 warrants
+caution.
+
+HD~335406 occupies a scientifically valuable region where the
+companion nature hinges on a $\lesssim\!30\%$ uncertainty in $M_1$.
+A single high-S/N spectrum would resolve whether this system harbours
+a massive neutron star or a mass-gap compact object.
+\end{abstract}
+
+\begin{keywords}
+binaries: spectroscopic -- stars: neutron -- stars: black holes --
+stars: individual: HD 335406 -- stars: fundamental parameters
+\end{keywords}
+
+% ====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+The mass boundary between neutron stars (NS) and black holes (BH)
+remains poorly populated observationally.  While the
+Tolman--Oppenheimer--Volkoff (TOV) limit constrains the maximum NS
+mass to $\sim\!2.3\,\Msun$ \citep{Rezzolla2018}, radio pulsar timing
+has found NSs up to $\sim\!2.1\,\Msun$, and the gravitational-wave
+event GW190814 \citep{LIGO_massGap} detected a $2.6\,\Msun$ compact
+object of ambiguous nature.
+
+The Gaia DR3 non-single-star catalogue \citep{GaiaCollaboration2023,
+GaiaNSS2023} enables systematic searches for dark companions across
+$\sim\!181\,000$ SB1 systems.  While confirmed Gaia black holes have
+$M_2 \gg 5\,\Msun$ \citep{ElBadry2023a, ElBadry2023b, Gaia_BH3},
+the boundary regime ($M_2 \sim 2{-}5\,\Msun$) is far more common
+but harder to classify because the companion nature is entirely
+$M_1$-dependent.
+
+Here we analyse HD~335406, a G-type giant SB1 whose companion mass
+straddles the NS/mass-gap boundary.  Unlike candidates where
+$M_{2,\min}$ clearly exceeds the NS ceiling, this system is
+genuinely ambiguous --- the companion could be a massive NS or a
+low-mass-gap object depending on $\lesssim\!30\%$ uncertainty in
+$M_1$.  Such boundary cases are critical for defining the minimum BH
+mass and the NS equation of state.
+
+Section~\ref{sec:data} describes the target.
+Section~\ref{sec:sed} presents the SED analysis.
+Section~\ref{sec:mass} derives mass constraints.
+Section~\ref{sec:exclusion} tests for luminous companions.
+Section~\ref{sec:scenarios} evaluates alternatives.
+Section~\ref{sec:sensitivity} quantifies prior dependence.
+We conclude in Section~\ref{sec:discussion}.
+
+% ====================================================================
+\section{Target Data}
+\label{sec:data}
+
+\subsection{Gaia DR3 Astrometry and Photometry}
+
+HD~335406 (Gaia~DR3 1864614563575793920; BD+30~4263) lies at
+$(\ell, b) = (75.3\degr, -9.7\degr)$, corresponding to a height of
+$\sim$107\,pc below the Galactic plane at $d = 635 \pm 39$\,pc.
+
+The Gaia photometry ($G = 9.47$, $G_\mathrm{BP} - G_\mathrm{RP} =
+1.12$) and Tycho-derived magnitudes ($V = 9.72$, $B = 10.64$) yield
+$B - V = 0.92$, consistent with a G5 giant.
+
+The RUWE of 7.94 is notably elevated.  While an SB1 with $P = 808$\,d
+will exhibit photo-centre wobble, a RUWE this high ($\gg 1.4$) may
+indicate additional astrometric complications.  We flag this as a
+caveat requiring independent verification.
+
+\subsection{Gaia NSS Orbital Solution}
+
+The DR3 NSS SB1 solution yields:
+\begin{itemize}
+  \item Period $P = 808.01 \pm 1.84$\,d
+  \item Eccentricity $e = 0.150 \pm 0.005$
+  \item RV semi-amplitude $K_1 = 21.01 \pm 0.08$\,$\kms$
+  \item Significance $\sigma = 266.9$ (53$\times$ threshold)
+  \item Systemic velocity $v_\gamma = -29.8$\,$\kms$
+\end{itemize}
+
+The low eccentricity ($e = 0.15$) is somewhat unusual for such a
+long period but is not physically excluded.  Tidal circularisation
+proceeds efficiently for giant primaries with $R_1 \sim 10\,\Rsun$.
+
+\subsection{Cross-matches}
+
+2MASS photometry ($J = 8.02$, $H = 7.53$, $K_s = 7.43$) and
+AllWISE ($W1 = 7.28$, $W2 = 7.43$, $W3 = 7.35$, $W4 = 7.15$)
+are consistent with a G-type giant.  The optical--IR colour
+$G - K_s = 2.04$ confirms a mid-G spectral type.
+
+No ROSAT/XMM counterpart is detected.  No GALEX, LAMOST, GALAH,
+RAVE, or APOGEE data are available.  SIMBAD lists the star as ``SB*''
+with spectral type G5 (quality~E) from \citet{Nesterov1995}.
+
+\begin{table}
+\centering
+\caption{Summary of properties for HD~335406.}
+\label{tab:properties}
+\begin{tabular}{lrl}
+\toprule
+Parameter & Value & Source \\
+\midrule
+Gaia DR3 source ID & 1864614563575793920 & Gaia \\
+RA, Dec (J2016) & $314.771\degr$, $+30.935\degr$ & Gaia \\
+$\ell, b$ & $75.3\degr$, $-9.7\degr$ & Gaia \\
+$\varpi$ (mas) & $1.575 \pm 0.097$ & Gaia \\
+$d$ (pc) & $635 \pm 39$ & Inverse $\varpi$ \\
+$G$ (mag) & 9.47 & Gaia \\
+$V$ (mag) & 9.72 & Tycho \\
+$B - V$ (mag) & 0.92 & Tycho \\
+RUWE & 7.94 & Gaia \\
+\midrule
+$P$ (d) & $808.01 \pm 1.84$ & NSS SB1 \\
+$e$ & $0.150 \pm 0.005$ & NSS SB1 \\
+$K_1$ ($\kms$) & $21.01 \pm 0.08$ & NSS SB1 \\
+$\sigma_\mathrm{NSS}$ & 266.9 & NSS SB1 \\
+$v_\gamma$ ($\kms$) & $-29.8$ & NSS SB1 \\
+\midrule
+SpT & G5 & SIMBAD \\
+Lum.\ class & III (inferred) & This work \\
+$E(B-V)$ (mag) & 0.06 & This work \\
+$A_V$ (mag) & 0.19 & This work \\
+$M_V$ (mag) & 0.52 & This work \\
+$L$ ($\Lsun$) & $\sim\!66$ & This work \\
+$T_\mathrm{eff}$ (K) & $\sim\!5100$ & SpT cal. \\
+\midrule
+$\fmass$ ($\Msun$) & 0.752 & This work \\
+$M_1$ ($\Msun$) & $2.0 \pm 0.5$ & SpT+HRD \\
+$M_{2,\min}$ ($\Msun$) & 2.47 & $\sin i = 1$ \\
+$M_2$ (median, MC) & 3.16 & MC posterior \\
+$P(M_2 > 2.3)$ & 92\% & Above TOV \\
+$P(M_2 > 3.0)$ & 56\% & Above NS ceil. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ====================================================================
+\section{SED and Extinction Analysis}
+\label{sec:sed}
+
+\subsection{Luminosity Class Inference}
+
+SIMBAD lists spectral type G5 without a luminosity class.  We infer
+the class from the absolute magnitude: $M_V = V - A_V - \mu =
+9.72 - 0.19 - 9.01 = 0.52$.  A G5 dwarf has $M_V \approx 5.1$,
+far too faint; a G5 bright giant has $M_V \approx -1.0$, too bright.
+$M_V = 0.52$ is consistent with a G5~III (normal giant), which we
+adopt.
+
+\subsection{Low Extinction}
+
+The $B - V = 0.92$ versus intrinsic $(B-V)_0 = 0.86$ for a G5~III
+yields $E(B-V) = 0.06$ and $A_V = 0.19$ \citep{Cardelli1989}.  This
+modest reddening is consistent with the Galactic latitude
+($b = -9.7\degr$) and moderate distance.
+
+\subsection{Luminosity and Primary Mass}
+
+With bolometric correction $BC = -0.24$ for a G5~III, we find
+$M_\mathrm{bol} = 0.28$, corresponding to $L \approx 66\,\Lsun$.
+This places HD~335406 on the red giant branch (RGB) at $T_\mathrm{eff}
+\approx 5100$\,K (Fig.~\ref{fig:cmd}), consistent with theoretical
+tracks for $M \sim 1.5{-}2.5\,\Msun$ stars ascending or crossing
+the RGB.
+
+We adopt $M_1 = 2.0 \pm 0.5\,\Msun$, reflecting the typical mass for
+an RGB star at this luminosity.  We emphasise that this is the
+\emph{dominant source of uncertainty} in the entire analysis.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5_cmd_hrd.pdf}
+\caption{Position of HD~335406 in the CMD (left) and HRD (right),
+with main-sequence and RGB loci shown.  The star sits firmly on the
+giant branch.}
+\label{fig:cmd}
+\end{figure}
+
+% ====================================================================
+\section{Mass Constraints}
+\label{sec:mass}
+
+\subsection{Mass Function}
+
+\begin{equation}
+\fmass = \frac{(1 - e^2)^{3/2}\,K_1^3\,P}{2\pi\,G}
+       = 0.752\,\Msun \,.
+\end{equation}
+This is below the Chandrasekhar limit, so the companion nature
+depends on $M_1$.
+
+\subsection{Minimum Companion Mass}
+
+At $\sin i = 1$:
+\begin{equation}
+M_{2,\min} = \begin{cases}
+  1.81\,\Msun & (M_1 = 1.0\,\Msun) \\
+  2.16\,\Msun & (M_1 = 1.5\,\Msun) \\
+  2.47\,\Msun & (M_1 = 2.0\,\Msun) \\
+  2.74\,\Msun & (M_1 = 2.5\,\Msun) \\
+  3.00\,\Msun & (M_1 = 3.0\,\Msun)
+\end{cases}
+\end{equation}
+
+At the fiducial $M_1 = 2.0$, $M_{2,\min} = 2.47$ exceeds the TOV
+limit (2.3) by $0.17\,\Msun$ --- a modest excess.  At the lower $M_1$
+boundary (1.5), $M_{2,\min} = 2.16$ falls \emph{below} TOV, making
+the NS scenario fully viable.
+
+\subsection{Monte Carlo Inclination Debiasing}
+
+We draw $2 \times 10^5$ realisations with a log-normal $M_1$ prior
+and isotropic inclinations.  The posterior (Fig.~\ref{fig:mass})
+yields:
+\begin{itemize}
+  \item Median $M_2 = 3.16\,\Msun$
+  \item 68\% CI: $[2.45, 7.44]\,\Msun$
+  \item $P(M_2 > 2.3\,\Msun) = 91.5\%$ (above TOV)
+  \item $P(M_2 > 3.0\,\Msun) = 55.5\%$ (above NS ceiling)
+  \item $P(3 < M_2 < 5\,\Msun) = 30.2\%$ (mass gap)
+  \item $P(M_2 > 5\,\Msun) = 25.3\%$ (conventional BH)
+  \item $P(2.3 < M_2 \leq 3.0) = 36.0\%$ (above TOV, below NS ceiling)
+\end{itemize}
+
+The probability is split nearly evenly between the companion being
+above and below the NS ceiling, making this a genuinely ambiguous
+system.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_mass_posterior.pdf}
+\caption{Left: $M_{2,\min}$ versus $M_1$, with the mass gap shaded.
+At $M_1 = 2.0$, $M_{2,\min}$ sits between the TOV and NS ceiling.
+Right: MC mass posterior, with probability nearly evenly split
+between NS and mass-gap regimes.}
+\label{fig:mass}
+\end{figure}
+
+% ====================================================================
+\section{Luminous Companion Exclusion}
+\label{sec:exclusion}
+
+A hypothetical MS companion at $M_{2,\min} = 2.5\,\Msun$ would have
+$T_\mathrm{eff} \approx 8\,900$\,K (A-type) and $L \approx
+35\,\Lsun$.  Against the G5~III primary ($L = 66\,\Lsun$), this
+represents a 58\% luminosity ratio and $45{-}70\%$ flux contribution
+in optical bands (Fig.~\ref{fig:exclusion}).
+
+The companion would be clearly detectable in the Gaia
+$G_\mathrm{BP}$ band as an excess blue source, and cross-correlation
+would reveal an SB2 spectrum.  The maximum MS companion that remains
+photometrically hidden is $\sim\!0.8\,\Msun$ (exclusion factor
+$3\times$).
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_companion_exclusion.pdf}
+\caption{Left: band-by-band flux ratios at $M_2 = 2.5\,\Msun$.
+All bands exceed the 1\% threshold.  Right: companion detectability
+as a function of mass.}
+\label{fig:exclusion}
+\end{figure}
+
+% ====================================================================
+\section{Alternative Scenarios}
+\label{sec:scenarios}
+
+\begin{table}
+\centering
+\caption{Alternative scenario verdicts for HD~335406.}
+\label{tab:scenarios}
+\begin{tabular}{ll}
+\toprule
+Scenario & Verdict \\
+\midrule
+1. Main-sequence companion & EXCLUDED (photometric) \\
+2. White dwarf             & EXCLUDED ($M_{2,\min} > M_\mathrm{Ch}$) \\
+3. Neutron star            & VIABLE ($M_{2,\min}$ within NS range) \\
+4. Hierarchical triple     & UNLIKELY (stability + photometric) \\
+5. Stripped He star        & DISFAVOURED (no UV data) \\
+6. Spurious solution       & UNLIKELY but RUWE elevated \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The NS scenario is the primary competing explanation.  At $M_1 = 1.5$
+(lower 1$\sigma$ bound), $M_{2,\min} = 2.16\,\Msun$, fully
+consistent with a massive NS.  Even at the fiducial $M_1 = 2.0$,
+$M_{2,\min} = 2.47$ exceeds the best-fit TOV limit (2.3) by only
+$0.17\,\Msun$ and remains below the generous NS ceiling of 3.0.
+
+The elevated RUWE (7.94) is a concern.  While photo-centre wobble
+from a $P = 808$\,d orbit with a massive companion can produce
+elevated RUWE, values $>5$ may indicate a blended source, an
+incorrect astrometric solution, or a hierarchical system.
+Independent radial velocities are essential before drawing firm
+conclusions.
+
+% ====================================================================
+\section{Sensitivity Analysis}
+\label{sec:sensitivity}
+
+Table~\ref{tab:sensitivity} quantifies the dependence on $M_1$.
+
+\begin{table}
+\centering
+\caption{Sensitivity of mass constraints to $M_1$ prior.}
+\label{tab:sensitivity}
+\begin{tabular}{lrrr}
+\toprule
+Configuration & $P(>{})$ & $\tilde{M}_2$ & 68\% CI \\
+ & (\%) & ($\Msun$) & ($\Msun$) \\
+\midrule
+$> 2.3$, $M_1 = 2.0 \pm 0.5$ (fiducial) & 91.7 & 3.2 & [2.5, 7.1] \\
+$> 3.0$, $M_1 = 2.0 \pm 0.5$ (fiducial) & 55.5 & 3.2 & [2.5, 7.1] \\
+$> 5.0$, $M_1 = 2.0 \pm 0.5$ (fiducial) & 24.5 & 3.2 & [2.5, 7.1] \\
+$> 2.3$, $M_1 = 1.5 \pm 0.3$ (lower)    & 75.0 & 2.8 & [2.2, 6.6] \\
+$> 2.3$, $M_1 = 2.5 \pm 0.5$ (upper)    & 99.3 & 3.5 & [2.8, 7.7] \\
+$> 3.0$, $M_1 = 1.5 \pm 0.3$ (lower)    & 43.5 & 2.8 & [2.2, 6.6] \\
+$> 3.0$, $M_1 = 2.5 \pm 0.5$ (upper)    & 69.6 & 3.5 & [2.8, 7.7] \\
+$> 3.0$, $M_1 = 3.2 \pm 0.8$ (pipeline) & 86.6 & 3.9 & [3.1, 8.4] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The system crosses the $P(>NS) = 50\%$ threshold right at the
+fiducial $M_1 = 2.0$.  A modest increase to $M_1 = 2.5$ raises
+$P(>NS)$ to 70\%; a decrease to $M_1 = 1.5$ drops it to 44\%.
+The companion classification is exquisitely sensitive to $M_1$.
+
+% ====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{A Boundary Object}
+
+HD~335406 represents a qualitatively different kind of candidate
+compared to systems where $M_{2,\min}$ clearly exceeds the NS ceiling.
+The companion is \emph{more likely than not} to exceed the TOV limit
+($P = 92\%$) but has roughly equal probability of being above or below
+the conservative NS ceiling ($P = 56\%$ for $M_2 > 3$).
+
+This makes HD~335406 one of the few known systems where a single
+physical measurement --- the primary mass --- would directly resolve
+the companion nature.  If spectroscopy confirms $M_1 > 2.5\,\Msun$,
+the companion enters the mass gap with $>99\%$ confidence.  If
+$M_1 < 1.5\,\Msun$, the companion is consistent with a massive NS.
+
+\subsection{The RUWE Caveat}
+
+The elevated RUWE of 7.94 warrants serious attention.  Possible
+explanations include:
+\begin{enumerate}
+  \item Photo-centre wobble from the 808\,d orbit --- the expected
+    astrometric signal for $M_2 \sim 3\,\Msun$ at $d = 635$\,pc is
+    $\sim\!0.5$\,mas, which would produce elevated RUWE.
+  \item An unresolved close visual companion blending the astrometric
+    solution.
+  \item An incorrect proper-motion solution contaminated by orbital
+    acceleration over the Gaia baseline.
+\end{enumerate}
+Independent multi-epoch radial velocities are the single most
+important follow-up observation to validate or refute this candidate.
+
+\subsection{Comparison with Other Gaia NS/BH Candidates}
+
+With $\fmass = 0.75\,\Msun$ and $M_{2,\min} = 2.5\,\Msun$,
+HD~335406 occupies the ``boundary zone'' that Gaia populates
+uniquely.  The mass function is above most NS-binary systems but
+below known BH candidates.  Such boundary objects provide the
+tightest constraints on the minimum BH mass and the maximum NS mass.
+
+\subsection{Required Follow-up}
+
+\begin{enumerate}
+  \item \textbf{Multi-epoch radial velocities}: 10--15 epochs over
+    $\sim\!2.5$\,yr confirm or refute the $P = 808$\,d orbit and the
+    elevated RUWE.  $K_1 = 21\,\kms$ is easily measurable.
+  \item \textbf{Spectral classification}: With $V = 9.7$, a single
+    echelle spectrum determines $T_\mathrm{eff}$, $\log g$,
+    $[\mathrm{Fe/H}]$, and $M_1$ to $\sim\!10\%$.
+  \item \textbf{UV photometry}: GALEX or Swift/UVOT would constrain
+    a stripped He companion.
+  \item \textbf{High-resolution imaging}: AO or lucky imaging would
+    test for close visual companions that could explain the elevated
+    RUWE.
+\end{enumerate}
+
+\subsection{Limitations}
+
+\begin{itemize}
+  \item The spectral type (G5, quality E) has no luminosity class.
+  \item $M_1 = 2.0 \pm 0.5$ is estimated from $M_V$ alone.
+  \item RUWE = 7.94 is elevated beyond what is typical for known
+    SB1 systems.
+  \item The NS scenario is fully viable at the lower $M_1$ bound.
+  \item No UV data, no independent RV confirmation.
+\end{itemize}
+
+% ====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+HD~335406 is a G5~III SB1 with $P = 808$\,d, $e = 0.15$, and
+$K_1 = 21\,\kms$, yielding $\fmass = 0.75\,\Msun$ and
+$M_{2,\min} = 2.5\,\Msun$ at the fiducial $M_1 = 2.0$.
+
+The companion sits exactly at the NS/mass-gap boundary: $P(M_2 >
+\mathrm{TOV}) = 92\%$ but $P(M_2 > 3\,\Msun) = 56\%$.  The NS
+scenario is \emph{viable}, not merely marginal.
+
+This system exemplifies boundary candidates where a single
+measurement --- the primary mass --- resolves the companion nature.
+The elevated RUWE requires independent verification.  We present
+HD~335406 as a priority target for spectroscopic follow-up that
+could either identify a massive NS or populate the lower end of
+the mass gap.
+
+% ====================================================================
+\section*{Acknowledgements}
+
+This work uses data from the European Space Agency mission Gaia
+(\url{https://www.cosmos.esa.int/gaia}), processed by the Gaia
+Data Processing and Analysis Consortium.  This research has made use
+of the SIMBAD database and VizieR catalogue service operated at CDS,
+Strasbourg, France.
+
+% ====================================================================
+\section*{Data Availability}
+
+All data are publicly available from the Gaia archive, VizieR, and
+SIMBAD.  Reproduction scripts and results are available at
+\url{https://github.com/jayalabaez/hd335406-mass-gap-candidate}.
+
+\bibliographystyle{mnras}
+\bibliography{references}
+
+\label{lastpage}
+\end{document}

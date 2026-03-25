@@ -1,0 +1,28 @@
+{
+  "mass_function_msun": 0.7516,
+  "fM_below_chandrasekhar": true,
+  "M1_best": 2.0,
+  "M1_sigma": 0.5,
+  "M1_method": "SpT G5 + M_V calibration \u2192 G5 III",
+  "M2_min_fiducial": 2.47,
+  "M2_min_range": [
+    2.16,
+    2.74
+  ],
+  "MC_draws": 200000,
+  "MC_valid": 199721,
+  "M2_median": 3.16,
+  "M2_68ci": [
+    2.45,
+    7.44
+  ],
+  "M2_90ci": [
+    2.21,
+    26.84
+  ],
+  "P_above_TOV_percent": 91.5,
+  "P_above_NS_percent": 55.5,
+  "P_BH_percent": 25.3,
+  "P_massgap_percent": 30.2,
+  "P_NS_percent": 44.5
+}
